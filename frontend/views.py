@@ -1,6 +1,11 @@
+from django.http import HttpResponse
 from django.shortcuts import render
 
 from .models import NavigationItem, Project, SiteSettings, Skill, SocialLink
+
+
+def health(request):
+    return HttpResponse("OK")
 
 
 def index(request):
