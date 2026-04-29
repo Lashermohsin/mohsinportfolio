@@ -1,0 +1,31 @@
+<aside class="sidebar">
+  <div class="sidebar__brand">
+    <span class="sidebar__avatar">M</span>
+    <span class="sidebar__name">{{ site_settings.brand_name }}</span>
+  </div>
+
+  <nav class="sidebar__nav">
+    {% for item in header_navigation %}
+      <a href="{{ item.target }}" class="sidebar__link{% if forloop.first %} sidebar__link--active{% endif %}">
+        {% if item.icon_class %}
+          <i class="{{ item.icon_class }}"></i>
+        {% endif %}
+        <span>{{ item.label }}</span>
+      </a>
+    {% endfor %}
+  </nav>
+
+  <div class="sidebar__footer">
+    {% for item in footer_navigation %}
+      <a
+        href="{{ item.target }}"
+        class="sidebar__link sidebar__link--icon-only"
+        aria-label="{{ item.label }}"
+      >
+        {% if item.icon_class %}
+          <i class="{{ item.icon_class }}"></i>
+        {% endif %}
+      </a>
+    {% endfor %}
+  </div>
+</aside>

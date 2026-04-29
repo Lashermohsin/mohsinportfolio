@@ -1,0 +1,349 @@
+{% load static %}
+<main class="main">
+  <header id="profile" class="section section--profile">
+    <div class="section__inner section__inner--split">
+      <div class="profile__content">
+        <p class="eyebrow"></p>
+        <h1 class="profile__title">{{ site_settings.hero_name }}</h1>
+        <p class="profile__subtitle">{{ site_settings.hero_subtitle }}</p>
+        <p class="profile__bio">{{ site_settings.hero_bio }}</p>
+        <div class="profile__actions">
+          <a href="{{ site_settings.primary_cta_target }}" class="btn btn--primary">
+            {{ site_settings.primary_cta_label }}
+          </a>
+          {# Secondary CTA from settings (falls back to Contact) #}
+          <a href="{{ site_settings.secondary_cta_target }}" class="btn btn--ghost">
+            {{ site_settings.secondary_cta_label }}
+          </a>
+          {# Always show a Download CV fallback if a static CV exists #}
+          {% comment %} If admins haven't set a CV path in SiteSettings, show the static file link {% endcomment %}
+          {# Download CV fallback - always visible and points to the static file #}
+          <a href="{% static 'assets/Mohsin-CV.pdf' %}" class="btn btn--ghost" download>Download CV</a>
+        </div>
+      </div>
+
+      <div class="profile__visual">
+        <div class="profile-photo">
+          <img
+            class="profile-photo__img"
+            src="{% if site_settings.profile_image_src %}{{ site_settings.profile_image_src }}{% else %}{% static 'assets/mohsin.png' %}{% endif %}"
+            alt="Portrait of {{ site_settings.hero_name }}"
+          />
+        </div>
+
+        <div class="profile-social" aria-label="Social links">
+          <p class="profile-social__title">Connect With Me</p>
+          <div class="profile-social__grid">
+            {% for social in social_links %}
+              <a
+                class="profile-social__link"
+                href="{{ social.url }}"
+                {% if "http" in social.url %}target="_blank" rel="noreferrer"{% endif %}
+                aria-label="{{ social.label }}"
+              >
+                <span class="profile-social__icon" aria-hidden="true">
+                  <i class="{{ social.icon_class }}"></i>
+                </span>
+                <span class="profile-social__label">{{ social.label }}</span>
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="skills" class="section section--skills">
+    <div class="section__inner">
+      <div class="section__header">
+        <h2>{{ site_settings.skills_heading }}</h2>
+        <p>{{ site_settings.skills_intro }}</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skills-column" id="skills-list">
+          <h3>Skills</h3>
+          {% for item in skills %}
+            <div class="skill">
+              <div class="skill__label">
+                <span>{{ item.name }}</span>
+                <span class="skill__value">{{ item.percent }}%</span>
+              </div>
+              <div class="skill__bar">
+                <div class="skill__bar-fill" data-percent="{{ item.percent }}"></div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="skills-column" id="technologies-list">
+          <h3>Technologies</h3>
+          {% for item in technologies %}
+            <div class="skill">
+              <div class="skill__label">
+                <span>{{ item.name }}</span>
+                <span class="skill__value">{{ item.percent }}%</span>
+              </div>
+              <div class="skill__bar">
+                <div class="skill__bar-fill" data-percent="{{ item.percent }}"></div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section section--projects">
+    <div class="section__inner">
+      <div class="section__header">
+        <h2>{{ site_settings.projects_heading }}</h2>
+        <p>{{ site_settings.projects_intro }}</p>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        {% for project in projects %}
+          <article class="project-card">
+            <div
+              class="project-card__thumb project-card__thumb--custom"
+              {% if project.display_cover_url %}style="--project-cover-image: url('{{ project.display_cover_url|escapejs }}')"{% endif %}
+            >
+              <a
+                href="#slider"
+                class="project-card__link"
+                aria-label="Open {{ project.title }} slider"
+                data-project-gallery="{{ project.slug }}"
+              >
+                <div class="project-card__overlay">
+                  <span class="project-card__cta">View Project</span>
+                </div>
+              </a>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">{{ project.title }}</h3>
+              <p class="project-card__description">{{ project.description }}</p>
+              <div class="project-card__tags">
+                {% for tag in project.tag_list %}
+                  <span>{{ tag }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="ai-tool" class="section section--ai">
+    <div class="section__inner section__inner--split section__inner--reverse">
+      <div class="ai__content">
+        <h2>{{ site_settings.ai_heading }}</h2>
+        <p>{{ site_settings.ai_intro }}</p>
+        <form id="ai-form" class="ai-form">
+          <div class="field">
+            <label for="project-title">Project Name</label>
+            <input
+              type="text"
+              id="project-title"
+              name="project-title"
+              placeholder="e.g., Summer Launch Campaign"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="project-tech">Design Type</label>
+            <input
+              type="text"
+              id="project-tech"
+              name="project-tech"
+              placeholder="e.g., social media post, poster, brand ad"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="project-focus">
+              What style should the design emphasize?
+            </label>
+            <textarea
+              id="project-focus"
+              name="project-focus"
+              rows="3"
+              placeholder="e.g., bold typography, premium mood, clean product focus"
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">
+            <i class="ti ti-sparkles"></i>
+            <span>Generate Design Idea</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="ai__output">
+        <div class="ai-output-card">
+          <div class="ai-output-card__header">
+            <span class="pill pill--subtle">AI Suggestion</span>
+          </div>
+          <div id="ai-output-text" class="ai-output-card__body">
+            {{ site_settings.ai_placeholder }}
+          </div>
+          <div class="ai-output-card__footer">
+            <button
+              type="button"
+              id="copy-output"
+              class="btn btn--ghost btn--sm"
+              disabled
+            >
+              <i class="ti ti-copy"></i>
+              <span>Copy to clipboard</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section section--contact">
+    <div class="section__inner">
+      <div class="section__header">
+        <h2>{{ site_settings.contact_heading }}</h2>
+        <p>{{ site_settings.contact_intro }}</p>
+      </div>
+      <div class="contact-row">
+        <a href="{{ site_settings.primary_contact_url }}" class="btn btn--primary">
+          {% if site_settings.primary_contact_icon %}
+            <i class="{{ site_settings.primary_contact_icon }}"></i>
+          {% endif %}
+          <span>{{ site_settings.primary_contact_label }}</span>
+        </a>
+        <a href="{{ site_settings.secondary_contact_url }}" class="btn btn--ghost">
+          {% if site_settings.secondary_contact_icon %}
+            <i class="{{ site_settings.secondary_contact_icon }}"></i>
+          {% endif %}
+          <span>{{ site_settings.secondary_contact_label }}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="slider" class="css-slider" aria-hidden="true">
+  <button
+    type="button"
+    class="css-slider__backdrop"
+    aria-label="Close slider"
+  ></button>
+  <div
+    class="css-slider__panel"
+    tabindex="-1"
+    aria-label="Project showcase slider"
+  >
+    <div class="css-slider__actions">
+      <button
+        type="button"
+        id="slider-view-image"
+        class="css-slider__action css-slider__action--view"
+        aria-label="View current image"
+      >
+        <i class="ti ti-photo"></i>
+        <span>View Image</span>
+      </button>
+      <button
+        type="button"
+        class="css-slider__close"
+        aria-label="Close slider"
+      >
+        <span class="css-slider__close-icon">X</span>
+        <span class="css-slider__close-text">Close Gallery</span>
+      </button>
+    </div>
+
+    <div class="css-slider__progress" aria-hidden="true">
+      <span class="css-slider__progress-bar"></span>
+    </div>
+
+    <div class="css-slider__viewport">
+      {% for project in projects %}
+        {% with project_images=project.images.all %}
+          {% if project_images %}
+            {% for image in project_images %}
+              <div
+                class="css-slide{% if forloop.parentloop.first and forloop.first %} css-slide--active{% endif %}"
+                data-project="{{ project.slug }}"
+                aria-hidden="{% if forloop.parentloop.first and forloop.first %}false{% else %}true{% endif %}"
+              >
+                <img src="{{ image.display_url }}" alt="{{ image.alt_text|default:project.title }}" />
+                <div class="css-slide__content">
+                  <span class="css-slide__eyebrow">Visual {{ forloop.counter|stringformat:"02d" }}</span>
+                  <h3>{{ project.title }}</h3>
+                  <p>{{ image.caption|default:project.description }}</p>
+                </div>
+              </div>
+            {% endfor %}
+          {% elif project.display_cover_url %}
+            <div
+              class="css-slide{% if forloop.first %} css-slide--active{% endif %}"
+              data-project="{{ project.slug }}"
+              aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+            >
+              <img src="{{ project.display_cover_url }}" alt="{{ project.title }}" />
+              <div class="css-slide__content">
+                <span class="css-slide__eyebrow">Featured Visual</span>
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.description }}</p>
+              </div>
+            </div>
+          {% endif %}
+        {% endwith %}
+      {% endfor %}
+    </div>
+
+    <div class="css-slider__controls">
+      <label class="css-prev" aria-label="Previous slide">&lt;</label>
+      <label class="css-next" aria-label="Next slide">&gt;</label>
+    </div>
+
+    <div class="css-slider__dots"></div>
+    <div class="css-slider__meta" aria-live="polite">
+      <span class="css-slider__counter">01 / 01</span>
+      <p class="css-slider__hint">Swipe, use arrow keys, or let autoplay guide the story.</p>
+    </div>
+  </div>
+</div>
+
+<div id="image-viewer" class="image-viewer" aria-hidden="true">
+  <button
+    type="button"
+    class="image-viewer__backdrop"
+    aria-label="Close image viewer"
+  ></button>
+  <div class="image-viewer__panel" tabindex="-1" aria-label="Project image viewer">
+    <button
+      type="button"
+      id="image-viewer-close"
+      class="css-slider__close image-viewer__close"
+      aria-label="Close image viewer"
+    >
+      <span class="css-slider__close-icon">X</span>
+      <span class="css-slider__close-text">Close Image</span>
+    </button>
+    <div class="image-viewer__layout">
+      <div class="image-viewer__sidebar">
+        <div class="image-viewer__meta">
+          <span id="image-viewer-count" class="pill pill--subtle">01 / 01</span>
+          <div class="image-viewer__meta-copy">
+            <h3 id="image-viewer-title">Gallery Image</h3>
+            <p id="image-viewer-caption">
+              Browse all visuals from the current slider project here.
+            </p>
+          </div>
+        </div>
+        <div
+          id="image-viewer-thumbs"
+          class="image-viewer__thumbs"
+          aria-label="Image thumbnails"
+        ></div>
+      </div>
+    </div>
+  </div>
+</div>

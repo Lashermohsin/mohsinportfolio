@@ -1,0 +1,74 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+  <div class="admin-hero">
+    <p class="admin-hero__eyebrow">Portfolio Admin</p>
+    <h1>Website content, projects, and sections in one place.</h1>
+    <p>
+      Use Django admin to manage the live portfolio with the same dark premium feel as
+      the public website. Profile copy, navigation, social links, skills, projects,
+      and galleries all stay organized here.
+    </p>
+    <div class="admin-stat-grid">
+      <div class="admin-stat">
+        <div class="admin-stat__label">Control Type</div>
+        <div class="admin-stat__value">Django</div>
+        <div class="admin-stat__hint">Native admin panel with your own models and content.</div>
+      </div>
+      <div class="admin-stat">
+        <div class="admin-stat__label">Content Areas</div>
+        <div class="admin-stat__value">{{ app_list|length }}</div>
+        <div class="admin-stat__hint">Apps available in this control room right now.</div>
+      </div>
+      <div class="admin-stat">
+        <div class="admin-stat__label">Editing Mode</div>
+        <div class="admin-stat__value">Live</div>
+        <div class="admin-stat__hint">Changes here drive the homepage without manual template edits.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div class="content-main-panel">
+      {% if app_list %}
+        {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+      {% else %}
+        <p>{% translate "You don’t have permission to view or edit anything." %}</p>
+      {% endif %}
+    </div>
+
+    <aside class="content-side-panel admin-side-card">
+      <h2>Quick Focus</h2>
+      <p>
+        Start with these sections to shape the whole site without touching code.
+      </p>
+      <ul class="admin-quicklinks">
+        <li>
+          <a href="{% url 'admin:frontend_sitesettings_changelist' %}">
+            Site Settings
+            <small>Hero text, section copy, profile image, and contact buttons.</small>
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'admin:frontend_project_changelist' %}">
+            Projects
+            <small>Cards, descriptions, tags, cover images, and gallery slides.</small>
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'admin:frontend_skill_changelist' %}">
+            Skills
+            <small>Skills and technologies percentages for the animated section.</small>
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'admin:frontend_navigationitem_changelist' %}">
+            Navigation
+            <small>Sidebar links and footer shortcuts for your homepage.</small>
+          </a>
+        </li>
+      </ul>
+    </aside>
+  </div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block bodyclass %}{{ block.super }} login{% endblock %}
+
+{% block nav-sidebar %}{% endblock %}
+
+{% block content %}
+  <div class="login-shell">
+    <section class="login-help">
+      <p class="login-help__eyebrow">Secure Access</p>
+      <h1>Sign in to manage your portfolio like a polished product.</h1>
+      <p>
+        This Django admin now controls your profile content, navigation, social links,
+        skills, project cards, and gallery slides. Use the same account you created
+        with <code>createsuperuser</code>.
+      </p>
+    </section>
+
+    <section class="login-panel">
+      <h2>Admin Login</h2>
+      <p class="login-panel__copy">
+        Enter your Django superuser credentials to open the website control panel.
+      </p>
+
+      {% if form.errors and not form.non_field_errors %}
+        <p class="errornote">
+          {% if form.errors.items|length == 1 %}
+            {% translate "Please correct the error below." %}
+          {% else %}
+            {% translate "Please correct the errors below." %}
+          {% endif %}
+        </p>
+      {% endif %}
+
+      {% if form.non_field_errors %}
+        {% for error in form.non_field_errors %}
+          <p class="errornote">{{ error }}</p>
+        {% endfor %}
+      {% endif %}
+
+      <form action="{{ app_path }}" method="post" id="login-form">
+        {% csrf_token %}
+        <div class="form-row">
+          {{ form.username.errors }}
+          <label for="{{ form.username.id_for_label }}">{% translate 'Username' %}</label>
+          {{ form.username }}
+        </div>
+        <div class="form-row">
+          {{ form.password.errors }}
+          <label for="{{ form.password.id_for_label }}">{% translate 'Password' %}</label>
+          {{ form.password }}
+          <input type="hidden" name="next" value="{{ next }}" />
+        </div>
+
+        {% url 'admin_password_reset' as password_reset_url %}
+        {% if password_reset_url %}
+          <div class="help">
+            <a href="{{ password_reset_url }}">{% translate 'Forgotten your password or username?' %}</a>
+          </div>
+        {% endif %}
+
+        <div class="submit-row">
+          <input type="submit" value="{% translate 'Log in' %}" />
+        </div>
+      </form>
+    </section>
+  </div>
+{% endblock %}
